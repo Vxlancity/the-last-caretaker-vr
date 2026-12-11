@@ -43,6 +43,23 @@ namespace TLCVR
 
         public string UevrPath { get { return _uevrDir; } }
 
+        public string RuntimeChoice
+        {
+            get
+            {
+                LoadSettings();
+                string value = _settings.ContainsKey("Runtime") ? _settings["Runtime"] : "auto";
+                return value;
+            }
+            set
+            {
+                LoadSettings();
+                string normalized = value == "openvr" || value == "openxr" ? value : "auto";
+                _settings["Runtime"] = normalized;
+                SaveSettings();
+            }
+        }
+
         // ---------- paths ----------
 
         public static string LocalDir
@@ -184,18 +201,14 @@ namespace TLCVR
             {
                 object steam = Microsoft.Win32.Registry.GetValue(
                     @"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath", null);
-                if (steam is string && ((string)steam).Length > 0) { roots.Add((string)steam); }
+                if (steam is string && ((string)steam).Length > 0)
+                {
+                    roots.Add(((string)steam).Replace("/", "\\"));
+                }
             }
             catch { }
 
-            roots.Add(@"C:\Program Files (x86)\Steam");
-            roots.Add(@"C:\Program Files\Steam");
-            roots.Add(@"D:\SteamLibrary");
-            roots.Add(@"D:\Steam");
-            roots.Add(@"E:\SteamLibrary");
-            roots.Add(@"E:\Steam");
-
-            foreach (string root in roots)
+            foreach (string root in SteamRoots())
             {
                 string found = NormalizeGameDir(Path.Combine(root, @"steamapps\common\Voyage"));
                 if (found != null) { return found; }
@@ -212,6 +225,202 @@ namespace TLCVR
                 if (found != null) { return found; }
             }
             return null;
+        }
+
+        // ---------- VR runtime detection ----------
+
+        public static string ReadOpenXrRuntimePath()
+        {
+            try
+            {
+                object value = Microsoft.Win32.Registry.GetValue(
+                    @"HKEY_LOCAL_MACHINE\SOFTWARE\Khronos\OpenXR\1", "ActiveRuntime", null);
+                if (value is string && ((string)value).Length > 0) { return (string)value; }
+            }
+            catch { }
+            return null;
+        }
+
+        public static string OpenXrRuntimeName(string path)
+        {
+            if (string.IsNullOrEmpty(path)) { return "keine"; }
+            string lower = path.ToLowerInvariant();
+            if (lower.Contains("steamxr") || lower.Contains("steamvr")) { return "SteamVR"; }
+            if (lower.Contains("oculus") || lower.Contains("meta")) { return "Meta Quest Link"; }
+            if (lower.Contains("virtualdesktop")) { return "Virtual Desktop"; }
+            if (lower.Contains("mixedreality") || lower.Contains("wmr")) { return "Windows Mixed Reality"; }
+            return Path.GetFileName(Path.GetDirectoryName(path));
+        }
+
+        public static List<string> SteamRoots()
+        {
+            List<string> roots = new List<string>();
+            try
+            {
+                object steam = Microsoft.Win32.Registry.GetValue(
+                    @"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath", null);
+                if (steam is string && ((string)steam).Length > 0)
+                {
+                    roots.Add(((string)steam).Replace("/", "\\"));
+                }
+            }
+            catch { }
+
+            roots.Add(@"C:\Program Files (x86)\Steam");
+            roots.Add(@"C:\Program Files\Steam");
+            roots.Add(@"D:\SteamLibrary");
+            roots.Add(@"E:\SteamLibrary");
+
+            List<string> extra = new List<string>();
+            foreach (string root in roots)
+            {
+                try
+                {
+                    string vdf = Path.Combine(root, @"steamapps\libraryfolders.vdf");
+                    if (!File.Exists(vdf)) { continue; }
+                    foreach (Match match in Regex.Matches(File.ReadAllText(vdf), "\"path\"\\s+\"([^\"]+)\""))
+                    {
+                        string path = match.Groups[1].Value.Replace("\\\\", "\\").Replace("/", "\\");
+                        if (!extra.Contains(path)) { extra.Add(path); }
+                    }
+                }
+                catch { }
+            }
+
+            foreach (string path in extra)
+            {
+                if (!roots.Contains(path)) { roots.Add(path); }
+            }
+            return roots;
+        }
+
+        public static string FindSteamVrDir()
+        {
+            foreach (string root in SteamRoots())
+            {
+                string[] candidates = new string[]
+                {
+                    Path.Combine(root, @"steamapps\common\SteamVR"),
+                    Path.Combine(root, "SteamVR")
+                };
+                foreach (string dir in candidates)
+                {
+                    if (File.Exists(Path.Combine(dir, @"bin\win64\vrstartup.exe"))) { return dir; }
+                }
+            }
+            return null;
+        }
+
+        public sealed class RuntimePlan
+        {
+            public string RuntimeFile;
+            public string Name;
+            public bool NeedsSteamVr;
+        }
+
+        public bool TryPlanRuntime(out RuntimePlan plan, out string error)
+        {
+            plan = null;
+            error = null;
+            try { plan = PlanRuntime(); return true; }
+            catch (Exception ex) { error = ex.Message; return false; }
+        }
+
+        public RuntimePlan PlanRuntime()
+        {
+            string choice = RuntimeChoice;
+            string openXr = ReadOpenXrRuntimePath();
+            string openXrName = OpenXrRuntimeName(openXr);
+            string steamVr = FindSteamVrDir();
+            if (steamVr == null) { steamVr = null; }
+
+            RuntimePlan plan = new RuntimePlan();
+            if (choice == "openvr")
+            {
+                if (steamVr == null)
+                {
+                    throw new Exception("SteamVR ist nicht installiert. Installiere SteamVR oder waehle im Setup OpenXR.");
+                }
+                plan.RuntimeFile = "openvr_api.dll";
+                plan.Name = "SteamVR (OpenVR)";
+                plan.NeedsSteamVr = true;
+                return plan;
+            }
+            if (choice == "openxr")
+            {
+                if (openXr == null)
+                {
+                    throw new Exception("Keine OpenXR-Runtime gefunden. Installiere SteamVR, Meta Quest Link oder Virtual Desktop.");
+                }
+                plan.RuntimeFile = "openxr_loader.dll";
+                plan.Name = "OpenXR (" + openXrName + ")";
+                plan.NeedsSteamVr = openXrName == "SteamVR";
+                return plan;
+            }
+
+            if (!string.IsNullOrEmpty(openXr))
+            {
+                plan.RuntimeFile = "openxr_loader.dll";
+                plan.Name = "OpenXR (" + openXrName + ")";
+                plan.NeedsSteamVr = openXrName == "SteamVR";
+                return plan;
+            }
+            if (steamVr != null)
+            {
+                plan.RuntimeFile = "openvr_api.dll";
+                plan.Name = "SteamVR (OpenVR)";
+                plan.NeedsSteamVr = true;
+                return plan;
+            }
+
+            throw new Exception("Keine VR-Runtime gefunden. Installiere SteamVR oder Meta Quest Link. Dann im Setup die Runtime waehlen.");
+        }
+
+        private static bool WaitForAnyProcess(string[] names, int timeoutMs)
+        {
+            Stopwatch watch = Stopwatch.StartNew();
+            while (watch.ElapsedMilliseconds < timeoutMs)
+            {
+                foreach (string name in names)
+                {
+                    try
+                    {
+                        if (Process.GetProcessesByName(name).Length > 0) { return true; }
+                    }
+                    catch { }
+                }
+                Thread.Sleep(500);
+            }
+            return false;
+        }
+
+        public void StartSteamVr()
+        {
+            if (Process.GetProcessesByName("vrmonitor").Length > 0 ||
+                Process.GetProcessesByName("vrserver").Length > 0)
+            {
+                Log("SteamVR laeuft bereits.");
+                return;
+            }
+
+            string dir = FindSteamVrDir();
+            if (dir != null)
+            {
+                string startup = Path.Combine(dir, @"bin\win64\vrstartup.exe");
+                Log("Starte SteamVR: " + startup);
+                StartProcess(startup, "", dir, false);
+            }
+            else
+            {
+                Log("Starte SteamVR ueber Steam...");
+                StartProcess("steam://run/250820", "", null, false);
+            }
+
+            if (!WaitForAnyProcess(new string[] { "vrmonitor", "vrserver" }, 120000))
+            {
+                throw new Exception("SteamVR wurde nicht gestartet. Oeffne SteamVR einmal von Hand und pruefe die Installation.");
+            }
+            Log("SteamVR ist bereit.");
         }
 
         // ---------- embedded profile ----------
@@ -238,6 +447,17 @@ namespace TLCVR
             throw new Exception("Profil-Datei fehlt im Programm: " + name);
         }
 
+        // True when the installed config is a TLCVR config with only the runtime line changed.
+        private static bool IsOurConfig(byte[] existing)
+        {
+            string current = Encoding.ASCII.GetString(existing);
+            string template = Encoding.ASCII.GetString(Embedded("config.txt"));
+            string pattern = "(?m)^Frontend_RequestedRuntime=.*$";
+            string normalizedCurrent = Regex.Replace(current, pattern, "Frontend_RequestedRuntime=openxr_loader.dll");
+            string normalizedTemplate = Regex.Replace(template, pattern, "Frontend_RequestedRuntime=openxr_loader.dll");
+            return normalizedCurrent == normalizedTemplate;
+        }
+
         private static bool SameBytes(byte[] left, byte[] right)
         {
             if (left.Length != right.Length) { return false; }
@@ -255,20 +475,27 @@ namespace TLCVR
                    File.Exists(Path.Combine(dir, "user_script.txt"));
         }
 
-        public void InstallProfile(string exeName)
+        public void InstallProfile(string exeName, string runtimeFile)
         {
             string dir = ProfileDir(exeName);
             Directory.CreateDirectory(dir);
 
-            byte[] config = Embedded("config.txt");
+            string configText = Encoding.ASCII.GetString(Embedded("config.txt"));
+            configText = Regex.Replace(configText, "(?m)^Frontend_RequestedRuntime=.*$",
+                "Frontend_RequestedRuntime=" + runtimeFile);
+            byte[] config = Encoding.ASCII.GetBytes(configText);
             byte[] script = Embedded("user_script.txt");
             string configPath = Path.Combine(dir, "config.txt");
 
-            if (File.Exists(configPath) && !SameBytes(File.ReadAllBytes(configPath), config))
+            if (File.Exists(configPath))
             {
-                string backup = configPath + ".bak-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
-                File.Copy(configPath, backup, true);
-                Log("Alte config.txt gesichert: " + Path.GetFileName(backup));
+                byte[] existing = File.ReadAllBytes(configPath);
+                if (!SameBytes(existing, config) && !IsOurConfig(existing))
+                {
+                    string backup = configPath + ".bak-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+                    File.Copy(configPath, backup, true);
+                    Log("Alte config.txt gesichert: " + Path.GetFileName(backup));
+                }
             }
 
             File.WriteAllBytes(configPath, config);
@@ -536,9 +763,21 @@ namespace TLCVR
 
             List<string> names = FindExeNames(_gameDir);
             _exeName = names[0];
+            RuntimePlan plan;
+            string planError;
+            if (TryPlanRuntime(out plan, out planError))
+            {
+                Log("VR-Runtime: " + plan.Name);
+            }
+            else
+            {
+                plan = new RuntimePlan();
+                plan.RuntimeFile = "openxr_loader.dll";
+                Log("WARNUNG: " + planError);
+            }
             Log("Spiel: " + Path.Combine(_gameDir, _exeName + ".exe"));
             Log("Profil fuer " + _exeName + " installieren...");
-            InstallProfile(_exeName);
+            InstallProfile(_exeName, plan.RuntimeFile);
             EnsureUevr();
             CreateShortcut();
             SaveSettings();
@@ -576,6 +815,10 @@ namespace TLCVR
                 throw new Exception("Kein .NET Desktop Runtime ab Version 6 gefunden. Bitte .NET 6 oder neuer installieren.");
             }
             Log(".NET Runtime: " + runtime + " (UEVR laeuft per Roll-Forward)");
+
+            RuntimePlan plan = PlanRuntime();
+            Log("VR-Runtime: " + plan.Name);
+
             Log("Spiel: " + gameExe);
             Log("UEVR: " + injector + " --attach=" + _exeName + ".exe");
 
@@ -585,6 +828,9 @@ namespace TLCVR
             }
 
             if (dryRun) { return true; }
+
+            InstallProfile(_exeName, plan.RuntimeFile);
+            if (plan.NeedsSteamVr) { StartSteamVr(); }
 
             bool steamInstall = _gameDir.IndexOf("steamapps", StringComparison.OrdinalIgnoreCase) >= 0;
             string steamExe = SteamExePath();
@@ -787,13 +1033,32 @@ namespace TLCVR
             bool uevrOk = uevr != null &&
                 File.Exists(Path.Combine(uevr, "UEVRInjector.exe")) &&
                 File.Exists(Path.Combine(uevr, "UEVRBackend.dll"));
+            string openXr = ReadOpenXrRuntimePath();
+            string steamVr = FindSteamVrDir();
+            report.AppendLine("OpenXR-Runtime: " + OpenXrRuntimeName(openXr) +
+                (openXr == null ? "" : " -> " + openXr));
+            report.AppendLine("SteamVR: " + (steamVr == null ? "nicht gefunden" : steamVr));
+            try
+            {
+                RuntimePlan plan = PlanRuntime();
+                report.AppendLine("Gewaehlte Runtime: " + plan.Name + " (" + plan.RuntimeFile + ")");
+            }
+            catch (Exception ex)
+            {
+                report.AppendLine("Gewaehlte Runtime: FEHLER - " + ex.Message);
+            }
+
             report.AppendLine("UEVR-Ordner: " + (uevr == null ? "nicht gefunden" : uevr));
             report.AppendLine("UEVR bereit: " + (uevrOk ? "ja" : "nein"));
             report.AppendLine(".NET Desktop: " + (DotNetDesktopVersion() ?? "keine") +
                 (RuntimeUsable() ? " (nutzbar)" : " (zu alt)"));
             report.AppendLine("Verknuepfung: " + (File.Exists(ShortcutFile) ? ShortcutFile : "fehlt"));
 
-            bool ok = gameOk && uevrOk && IsProfileInstalled(names[0]) && RuntimeUsable();
+            bool runtimeOk = false;
+            try { PlanRuntime(); runtimeOk = true; }
+            catch { }
+
+            bool ok = gameOk && uevrOk && IsProfileInstalled(names[0]) && RuntimeUsable() && runtimeOk;
             report.AppendLine();
             report.AppendLine("Ergebnis: " + (ok ? "BEREIT" : "UNVOLLSTAENDIG"));
 
@@ -818,10 +1083,14 @@ namespace TLCVR
                 : (IsProfileInstalled(_exeName) ? "installiert" : "fehlt");
             string uevr = IsUevrInstalled() ? "bereit" : "fehlt (wird geladen)";
             string dotnet = RuntimeUsable() ? "bereit" : "fehlt";
+            string runtime;
+            try { runtime = PlanRuntime().Name; }
+            catch { runtime = "keine"; }
             return "Spiel: " + (exeCount > 0 ? "gefunden" : "nicht gefunden") +
                    "   |   Profil: " + profile +
                    "   |   UEVR: " + uevr +
-                   "   |   .NET: " + dotnet;
+                   "   |   .NET: " + dotnet +
+                   "\r\nVR-Runtime: " + runtime;
         }
     }
 }

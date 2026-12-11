@@ -9,9 +9,9 @@ using System.Windows.Forms;
 [assembly: AssemblyProduct("The Last Caretaker VR")]
 [assembly: AssemblyCompany("Vxlancity")]
 [assembly: AssemblyCopyright("MIT License, 2026")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyInformationalVersion("1.1.0")]
 
 namespace TLCVR
 {
@@ -23,6 +23,7 @@ namespace TLCVR
             string mode = "gui";
             string gameArg = null;
             string reportArg = null;
+            string runtimeArg = null;
 
             foreach (string arg in args)
             {
@@ -31,12 +32,15 @@ namespace TLCVR
                 else if (arg == "--uninstall") { mode = "uninstall"; }
                 else if (arg == "--check") { mode = "check"; }
                 else if (arg == "--dry-run") { mode = mode + ":dry"; }
+                else if (arg == "--vr") { mode = "launch"; }
                 else if (arg.StartsWith("--game=")) { gameArg = arg.Substring(7).Trim('"'); }
+                else if (arg.StartsWith("--runtime=")) { runtimeArg = arg.Substring(10).Trim('"'); }
                 else if (arg.StartsWith("--report=")) { reportArg = arg.Substring(9).Trim('"'); }
             }
 
             Core core = new Core();
             if (gameArg != null) { core.GameDir = gameArg; }
+            if (runtimeArg != null) { core.RuntimeChoice = runtimeArg; }
 
             if (mode == "check") { return core.Check(reportArg); }
             if (mode == "install") { return core.InstallHeadless(); }

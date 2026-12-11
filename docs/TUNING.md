@@ -8,6 +8,19 @@ Das mitgelieferte Profil kommt von **ricogs400** (Flat2VR) und wurde auf Quest 3
 mit Virtual Desktop und UEVR Nightly 1113 getestet. Es ist der beste Startpunkt,
 den es fuer dieses Spiel gibt.
 
+## SteamVR oder OpenXR
+
+Das Setup liest die aktive OpenXR-Runtime aus der Registry und findet SteamVR
+ueber die Steam-Bibliotheken. Bei **Automatisch** gilt:
+
+* OpenXR-Runtime vorhanden -> OpenXR. Ist es SteamVR, startet das Setup SteamVR.
+* Keine OpenXR-Runtime, aber SteamVR da -> SteamVR per OpenVR.
+* Nichts gefunden -> Fehlermeldung mit Link.
+
+Feste Wahl im Setup-Fenster oder mit `--runtime=openvr`, `--runtime=openxr`,
+`--runtime=auto`. Wenn SteamVR nicht startet: SteamVR einmal von Hand oeffnen,
+dann erneut versuchen.
+
 ## Erster Start: die drei wichtigsten Hebel
 
 1. **Grafik im Spiel auf Mittel.** Ricogs400 spielte mit mittleren
@@ -64,7 +77,8 @@ absichtlich nicht, damit das Bild gut aussieht.
 
 | Symptom | Ursache und Loesung |
 | --- | --- |
-| Bild bleibt flach | Falscher Runtime. Brille zuerst starten. Im UEVR-Menue `OpenXR` pruefen. HDR im Spiel aus. |
+| Bild bleibt flach | Falscher Runtime. Brille zuerst starten. Im Setup `SteamVR (OpenVR)` oder `OpenXR` fest waehlen. HDR im Spiel aus. |
+| SteamVR startet nicht | SteamVR einmal von Hand starten. Pruefe den Pfad im Setup-Status. |
 | Absturz beim Inject | UEVR-Build passt nicht. Das Setup laedt den 5.8-Build. Dann `VR` -> `Extreme Compatibility Mode` an. |
 | Schwarzes Bild, Ton laeuft | `VR` -> `Rendering Method` auf `Synchronized Sequential`. |
 | Nur 60 FPS | Motion Smoothing/ASW im Runtime-Treiber aus. |
