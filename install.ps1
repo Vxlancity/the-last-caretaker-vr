@@ -1,7 +1,5 @@
 <#
     Installs the UEVR profile for The Last Caretaker (Unreal Engine 5.8).
-    The main path is dist\TLCVR-Setup.exe. This script is the fallback: it only
-    writes the profile, it does not download UEVR.
 
     Examples:
       powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1
@@ -145,5 +143,7 @@ foreach ($name in $names) {
 
 if (-not $Uninstall) {
     Write-Host ""
-    Write-Host "Profile only. For UEVR and the launcher use dist\TLCVR-Setup.exe." -ForegroundColor Cyan
+    Write-Host "Next: start the headset runtime, start UEVRInjector.exe," -ForegroundColor Cyan
+    Write-Host "start the game, pick VoyageSteam-Win64-Shipping.exe, choose OpenXR, Inject." -ForegroundColor Cyan
+    Write-Host "Press Insert in game to open the UEVR menu." -ForegroundColor Cyan
 }

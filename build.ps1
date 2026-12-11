@@ -11,6 +11,9 @@ if (-not (Test-Path $csc)) { throw "csc.exe not found. Install the .NET Framewor
 $dist = Join-Path $root "dist"
 if (-not (Test-Path $dist)) { New-Item -ItemType Directory -Path $dist | Out-Null }
 
+$sources = Get-ChildItem (Join-Path $root "src\*.cs") | ForEach-Object { $_.FullName }
+if (-not $sources) { throw "No .cs sources found in src." }
+
 & $csc /nologo /target:winexe /optimize+ /codepage:65001 `
     "/out:$(Join-Path $dist 'TLCVR-Setup.exe')" `
     "/win32manifest:$(Join-Path $root 'src\app.manifest')" `
@@ -18,7 +21,7 @@ if (-not (Test-Path $dist)) { New-Item -ItemType Directory -Path $dist | Out-Nul
     "/resource:$(Join-Path $root 'profile\user_script.txt'),user_script.txt" `
     /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll `
     /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll `
-    (Join-Path $root "src\TLCVR.cs")
+    $sources
 
 if ($LASTEXITCODE -ne 0) { throw "Build failed with exit code $LASTEXITCODE." }
 Write-Host "Built: $dist\TLCVR-Setup.exe"
