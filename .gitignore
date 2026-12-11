@@ -1,0 +1,6 @@
+game-dir.txt
+VoyageSteam-Win64-Shipping.zip
+*.user
+.vs/
+bin/
+obj/

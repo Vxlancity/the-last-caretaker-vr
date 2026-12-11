@@ -1,0 +1,4 @@
+r.MotionBlurQuality 0
+r.DefaultFeature.MotionBlur 0
+r.DepthOfFieldQuality 0
+r.HDR.EnableHDROutput 0
