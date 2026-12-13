@@ -1,161 +1,167 @@
-# The Last Caretaker VR
+<div align="center">
 
-Spielt **The Last Caretaker** in VR. Ein Klick installiert alles: Profil,
-VR-Injektor und Start-Verknuepfung.
+# 🥽 The Last Caretaker · VR Mod
 
-**Wichtig:** Das ist keine offizielle VR-Version. Es ist ein Profil fuer
-[UEVR](https://github.com/praydog/UEVR), den freien Unreal-VR-Injektor.
-Das Spiel hat keinen VR-Modus von den Entwicklern.
+**Play The Last Caretaker in VR. One click installs the VR profile, the VR injector and a desktop shortcut.**
 
-**Status: Beta.** Die Installation ist getestet. Das VR-Bild selbst wurde noch
-nicht auf jeder Brille geprueft. Rueckmeldungen helfen.
+Made by [Vxlancity](https://github.com/Vxlancity). Fan project, not connected to Channel37.
 
-## Download
+[![Release](https://img.shields.io/badge/release-1.1.0-2ea44f?logo=github)](https://github.com/Vxlancity/the-last-caretaker-vr/releases/latest)
+[![Engine](https://img.shields.io/badge/engine-Unreal%20Engine%205.8-1f6feb)](https://github.com/joeyhodge/UEVR)
+[![Runtime](https://img.shields.io/badge/runtime-OpenXR%20%2F%20SteamVR-8957e5)](#-vr-mode)
+[![Status](https://img.shields.io/badge/status-beta-orange)](#-limits)
 
-* **[TLCVR-Setup.exe herunterladen](https://github.com/Vxlancity/the-last-caretaker-vr/releases/latest/download/TLCVR-Setup.exe)**
-  (Release 1.1.0)
-* Alle Releases: <https://github.com/Vxlancity/the-last-caretaker-vr/releases>
+[Download](#-download) · [Install](#-install) · [VR mode](#-vr-mode) · [What the fix does](#-what-the-fix-does) · [Controls](#-controls) · [Limits](#-limits) · [Files](#-files) · [Credits](#-credits) · [Help](#-help)
 
-Das Programm braucht keine Installation. Doppelklick genuegt.
+</div>
 
-## Voraussetzungen
+> [!IMPORTANT]
+> This is not an official VR version. It is a profile and launcher for [UEVR](https://github.com/praydog/UEVR), the free Unreal VR injector. The game has no VR mode from the developers.
 
-* The Last Caretaker (Steam oder Epic, Early Access)
-* Windows 10/11, VR-Brille, OpenXR-Runtime (Meta Quest Link, SteamVR oder
-  Virtual Desktop)
-* .NET Desktop Runtime ab Version 6 (Windows 10/11 hat 6 oder neuer meist dabei)
-* Internet fuer den ersten Start (laedt UEVR, ca. 11 MB)
+> [!NOTE]
+> Status: beta. The installer is tested. The VR picture is not tested by this project. Feedback helps.
 
-## Installation
+## 📥 Download
 
-1. Brille und OpenXR-Runtime starten. Spiel schliessen.
-2. `TLCVR-Setup.exe` starten. Windows zeigt vielleicht "Unbekannter
-   Herausgeber": *Weitere Informationen* -> *Trotzdem ausfuehren*. Die EXE ist
-   nicht signiert.
-3. Spielordner pruefen. Das Programm findet Steam-Installationen selbst.
-   Sonst `Suchen...` druecken und `...\Voyage\Voyage\Binaries\Win64` waehlen.
-4. **Installieren** druecken.
-5. **Spielen** druecken, oder die neue Desktop-Verknuepfung
-   *The Last Caretaker VR* benutzen.
+**[⬇️ Download TLCVR-Setup.exe](https://github.com/Vxlancity/the-last-caretaker-vr/releases/latest/download/TLCVR-Setup.exe)** (release 1.1.0)
 
-Manche Virenscanner melden `UEVRBackend.dll`. Das ist ein bekannter Fehlalarm
-bei VR-Injektoren. Trage `%LOCALAPPDATA%\TLCVR\UEVR` als Ausnahme ein.
+All releases: [Releases](https://github.com/Vxlancity/the-last-caretaker-vr/releases).
 
-Der Start macht drei Dinge: Spiel starten, UEVR starten, automatisch
-injizieren. Du musst im Injektor nichts auswaehlen.
+The program needs no install. A double-click starts it.
 
-Im Spiel: **Insert** oeffnet das UEVR-Menue. **L3+R3** geht auch.
+## ⚙ Requirements
 
-## VR-Modus
+- The Last Caretaker (Steam or Epic, Early Access).
+- Windows 10 or 11, a VR headset and an OpenXR runtime (Meta Quest Link, SteamVR or Virtual Desktop).
+- .NET Desktop Runtime 6 or newer. Versions 8, 9 and 10 work too. Windows does not ship it: install the [.NET Desktop Runtime 10](https://dotnet.microsoft.com/download/dotnet/10.0) if it is missing.
+- Internet on the first start. The setup loads UEVR (about 11 MB).
 
-Der VR-Modus ist das Setup-Fenster mit dem Knopf **VR-Modus starten** und die
-Desktop-Verknuepfung. Das Spiel selbst hat keinen Menuepunkt fuer VR. Einen
-Knopf ins Spiel-Menue zu bauen wuerde die Spieldateien aendern und mit jedem
-Update brechen. Darum liegt der Einstieg vor dem Spiel.
+## 🎮 Install
 
-Das Setup erkennt die VR-Runtime selbst:
+| Step | Action |
+|:--:|---|
+| 1 | Start the headset and the OpenXR runtime. Close the game. |
+| 2 | Run `TLCVR-Setup.exe`. Windows may say *Unknown publisher*: click **More info**, then **Run anyway**. The EXE is not signed. |
+| 3 | Check the game folder. The setup finds Steam installs itself. If not, click **Suchen...** (*Browse*) and pick `...\Voyage\Voyage\Binaries\Win64`. |
+| 4 | Click **Installieren** (*Install*). |
+| 5 | Click **VR-Modus starten** (*Start VR mode*), or use the new desktop shortcut *The Last Caretaker VR*. |
 
-* **OpenXR-Runtime** aus der Windows-Registry (SteamVR, Meta Quest Link,
-  Virtual Desktop).
-* **SteamVR** in allen Steam-Bibliotheken, auch auf anderen Laufwerken.
-* Bei **Automatisch** nimmt es OpenXR, wenn eine Runtime da ist. Sonst nimmt es
-  SteamVR per OpenVR. SteamVR startet es bei Bedarf selbst und wartet, bis es
-  bereit ist.
-* Im Feld **VR-Runtime** kannst du fest auf `SteamVR (OpenVR)` oder `OpenXR`
-  stellen. Auch per Kommandozeile: `--runtime=openvr`, `--runtime=openxr`,
-  `--runtime=auto`.
+The launcher does three things: it starts the game, starts UEVR and injects automatically. You do not pick a process in the injector.
 
-## Was der Fix macht
+In the game: **Insert** opens the UEVR menu. **L3+R3** works too.
 
-* **UE-5.8-Build von UEVR.** Die offizielle UEVR-Version deckt nur UE 4.8 bis
-  5.6 ab. Das Spiel laeuft auf UE 5.8. Dieses Paket laedt einen Build mit
-  5.8-Code ([joeyhodge/UEVR](https://github.com/joeyhodge/UEVR)). Der Build ist
-  auf einen festen Tag gesetzt und wird per SHA-256 geprueft.
-* **SteamVR-Erkennung.** Das Setup liest die aktive OpenXR-Runtime und findet
-  SteamVR in jeder Steam-Bibliothek. Es startet SteamVR und wartet darauf.
-  Fehlt SteamVR, sagt es das sofort statt nach zwei Minuten.
-* **Automatisches Injizieren.** Der Launcher startet UEVR mit `--attach` und
-  wartet auf das Spiel. Keine Prozess-Auswahl, kein Timing-Fehler.
-* **Profil fuer dieses Spiel.** Basis ist das getestete Profil von
-  **ricogs400** aus dem Flat2VR-Discord (Quest 3, Virtual Desktop, UEVR
-  Nightly 1113). Angepasst: UObjectHook ab Start an, Insert als Menue-Taste.
-* **Komfort.** Motion Blur, Tiefenschaerfe und HDR-Ausgabe aus, UI-Abstand
-  gesetzt. Near Clip ist vorbereitet und laesst sich im Menue einschalten.
-* **Aufraeumen ohne Reste.** Alte `config.txt` wird gesichert, `Entfernen`
-  stellt sie wieder her.
-* **Kein .NET-6-Zwang.** Der UEVR-Injektor ist auf .NET 6 gebaut. Der Launcher
-  startet ihn mit `DOTNET_ROLL_FORWARD=LatestMajor`. Damit laeuft er auch auf
-  .NET 8, 9 oder 10, ohne Extra-Installation.
+<details>
+<summary>Virus scanner warns about UEVRBackend.dll</summary>
 
-## Steuerung
+This is a known false positive with VR injectors. Add `%LOCALAPPDATA%\TLCVR\UEVR` to your scanner exceptions.
 
-Das Spiel hat keine VR-Haende. UEVR bildet die VR-Controller auf einen Gamepad
-ab. Mehr geht ueber **UObjectHook** im UEVR-Menue: Werkzeug an die Hand haengen,
-Kamera an den Kopf haengen, HUD an die Hand haengen. Anleitung:
-[docs/TUNING.md](docs/TUNING.md).
+</details>
 
-## Grenzen
+## 🥽 VR mode
 
-* **Kein Handtracking.** Greifen und Zielen laufen ueber Gamepad-Tasten.
-* **Leistung.** UE 5.8 mit Lumen ist in VR teuer. Probiere im Spiel mittlere
-  Grafik, DLSS aus und TSR 100 Prozent (so hat es ricogs400 getestet), oder
-  DLSS Performance, wenn es ruckelt.
-* **Abstuerze sind moeglich.** Das Spiel ist Early Access. Nach einem Update
-  kann das Profil neu installiert werden muessen.
-* **Nicht getestet auf jeder Brille.** Das Basis-Profil lief auf Quest 3 mit
-  Virtual Desktop. Andere Brillen brauchen vielleicht kleine Anpassungen.
+The VR mode is the setup window with the **VR-Modus starten** button, and the desktop shortcut. The game itself has no VR menu entry. A button inside the game menu would change game files and break with every update. So the entry is before the game.
 
-## Wenn es nicht klappt
+The setup finds the VR runtime itself:
 
-Siehe [docs/TUNING.md](docs/TUNING.md). Kurz:
+| Check | What it reads |
+|---|---|
+| OpenXR runtime | the Windows registry (SteamVR, Meta Quest Link, Virtual Desktop) |
+| SteamVR | every Steam library, also on other drives |
 
-* Flaches Bild: OpenXR-Runtime pruefen, HDR im Spiel aus.
-* "UEVR wurde sofort beendet": Setup als Administrator starten.
-* Absturz beim Inject: im Spiel DLSS Frame Generation aus, Grafikeinstellungen
-  runter, `VR` -> `Extreme Compatibility Mode`.
-* Kein Bild in der Brille: Brille VOR dem Spiel starten.
+With **Automatisch** (*Automatic*) it uses OpenXR when a runtime is there. If not, it uses SteamVR over OpenVR. It starts SteamVR when needed and waits until it is ready.
 
-## Dateien
+The **VR-Runtime** field lets you pick `SteamVR (OpenVR)` or `OpenXR` by hand. Command line: `--runtime=openvr`, `--runtime=openxr`, `--runtime=auto`.
 
-| Pfad | Inhalt |
-| --- | --- |
-| `dist/TLCVR-Setup.exe` | Installer und Launcher (Windows) |
-| `profile/config.txt` | UEVR-Einstellungen |
-| `profile/user_script.txt` | Konsolen-Befehle fuer Komfort |
-| `src/TLCVR.cs` | Quellcode des Installers |
-| `build.ps1` | Baut die EXE mit csc aus Windows |
-| `install.ps1` | Alternative ohne EXE: kopiert nur das Profil |
-| `docs/TUNING.md` | Feintuning, UObjectHook, Fehlersuche |
-| `CHANGELOG.md` | Was sich geaendert hat |
+## 🔧 What the fix does
 
-Die Start-Verknuepfung heisst *The Last Caretaker VR* und startet direkt den
-VR-Modus. Eigene Verknuepfung mit fester Runtime:
-`TLCVR-Setup.exe --launch --runtime=openvr`.
+| Part | What it does |
+|---|---|
+| **UEVR build for UE 5.8** | The official UEVR builds do not cover UE 5.8. The game runs on UE 5.8. This package loads a build with 5.8 code ([joeyhodge/UEVR](https://github.com/joeyhodge/UEVR)). The build is pinned to tag `121126protonwinepatches_pr46` and checked by SHA-256. |
+| **SteamVR detection** | The setup reads the active OpenXR runtime and finds SteamVR in every Steam library. It starts SteamVR and waits for it. If SteamVR is missing, it says so at once, not after two minutes. |
+| **Automatic inject** | The launcher starts UEVR with `--attach` and waits for the game. No process pick, no timing error. |
+| **Profile for this game** | Base is the tested profile from **ricogs400** (Flat2VR Discord, Quest 3, Virtual Desktop, UEVR Nightly 1113). Changes: UObjectHook on at start, Insert as menu key. |
+| **Comfort** | Motion blur, depth of field and HDR output off. UI distance set. Near clip is ready and can be switched on in the menu. |
+| **Clean removal** | An old `config.txt` is saved as a backup. **Entfernen** (*Remove*) puts it back. |
+| **No .NET 6 install** | The UEVR injector is built for .NET 6. The launcher starts it with `DOTNET_ROLL_FORWARD=LatestMajor`. It runs on .NET 8, 9 or 10 without an extra install. |
 
-## Getestet
+## 🕹 Controls
 
-* Installation, Profil, UEVR-Download und Start-Verknuepfung: geprueft auf
-  Windows 11 mit .NET 10 und UEVR-Build vom 11.12.2026.
-* VR-Bild: noch nicht auf jeder Brille geprueft. Das Profil kommt aus einem
-  getesteten Quest-3-Setup (Virtual Desktop).
+The game has no VR hands. UEVR maps the VR controllers to a gamepad. More is possible with **UObjectHook** in the UEVR menu: attach a tool to your hand, attach the camera to your head, attach the HUD to a hand. Guide: [docs/TUNING.md](docs/TUNING.md).
 
-## Selbst bauen
+## ⚠ Limits
+
+- **No hand tracking.** Grab and aim with gamepad buttons.
+- **Performance.** UE 5.8 with Lumen is heavy in VR. Try medium graphics in the game, DLSS off and TSR 100 percent (the ricogs400 test setup), or DLSS Performance if it stutters.
+- **Crashes can happen.** The game is Early Access. After a game update you may need to install the profile again.
+- **VR picture not tested by this project.** The base profile ran on Quest 3 with Virtual Desktop. Other headsets may need small changes.
+
+## 🧰 If it does not work
+
+| Symptom | Cause and fix |
+|---|---|
+| Picture stays flat | Wrong runtime. Start the headset first. Pick `SteamVR (OpenVR)` or `OpenXR` in the setup. Turn HDR off in the game. |
+| Game does not start | Start the game once from Steam or Epic. Check the path in the setup. |
+| "UEVR closed at once" | Run the setup as administrator. |
+| UEVR does not start at all | The .NET Desktop Runtime is missing. Install it (see Requirements). |
+| Crash on inject | Turn DLSS Frame Generation off, lower the graphics, `VR` -> `Extreme Compatibility Mode`. |
+| No picture in the headset | Start the headset before the game. |
+| SmartScreen blocks | *More info* -> *Run anyway*. The EXE is not signed. |
+
+More help: [docs/TUNING.md](docs/TUNING.md).
+
+## 📁 Files
+
+| Path | Content |
+|---|---|
+| `dist/TLCVR-Setup.exe` | Installer and launcher (Windows) |
+| `profile/config.txt` | UEVR settings |
+| `profile/user_script.txt` | Console commands that improve comfort |
+| `src/Program.cs` | Entry point and command line |
+| `src/Core.cs` | Detection, install, launch and removal |
+| `src/MainForm.cs` | Setup window with the VR mode button |
+| `build.ps1` | Builds the EXE with csc on Windows |
+| `install.ps1` | Alternative without the EXE: copies only the profile |
+| `docs/TUNING.md` | Fine-tuning, UObjectHook, troubleshooting |
+| `CHANGELOG.md` | What changed |
+
+The desktop shortcut is named *The Last Caretaker VR* and starts the VR mode. Your own shortcut with a fixed runtime: `TLCVR-Setup.exe --launch --runtime=openvr`.
+
+## ✅ Tested
+
+- Install, profile, UEVR download and shortcut: checked on Windows 11 with .NET 10 and the UEVR build from 11 Dec 2026.
+- VR picture: not tested by this project. The base profile comes from ricogs400's tested Quest 3 + Virtual Desktop setup.
+
+<details>
+<summary>Build from source</summary>
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File build.ps1
 ```
 
-## Danke
+</details>
 
-* **praydog** fuer UEVR
-* **joeyhodge** fuer den UE-5.8-Build
-* **ricogs400** fuer das Profil (Flat2VR Discord)
-* **Channel37** fuer das Spiel
+## 🧾 Credits
 
-## Lizenz
+| Part | Who | License |
+|---|---|---|
+| UEVR | [praydog](https://github.com/praydog) | own license |
+| UEVR build for UE 5.8 | [joeyhodge](https://github.com/joeyhodge) | own license |
+| Base profile | ricogs400 (Flat2VR Discord) | - |
+| The game | [Channel37](https://channel37.com) | - |
+| This VR mod | [Vxlancity](https://github.com/Vxlancity) | MIT |
 
-Der Code in diesem Repo steht unter der MIT-Lizenz, siehe `LICENSE`.
-UEVR ist nicht enthalten. Es wird bei der Installation von den offiziellen
-GitHub-Releases geladen und behaelt seine eigene Lizenz.
+## 💬 Help
 
-Dieses Projekt ist nicht mit Channel37 verbunden.
+Bugs and ideas about the **VR mod** -> open an issue in this repo: [Issues](https://github.com/Vxlancity/the-last-caretaker-vr/issues).
+
+## 📜 License
+
+The code in this repo is under the MIT license, see `LICENSE`.
+UEVR is not included. The setup loads the pinned UE 5.8 build from [joeyhodge/UEVR](https://github.com/joeyhodge/UEVR), and UEVR keeps its own license.
+
+This project is not connected to Channel37.
+
+<div align="center">
+<sub>Fan project for The Last Caretaker. Not made by Channel37, the developers of the game.</sub>
+
+</div>
