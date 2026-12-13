@@ -1,67 +1,67 @@
-# Feintuning und Fehlersuche
+# Fine-tuning and troubleshooting
 
-Alles hier stellst du im **UEVR-Menue** ein. Oeffnen: **Insert** (oder
-**L3+R3**). Werte werden beim Beenden in
-`%APPDATA%\UnrealVRMod\VoyageSteam-Win64-Shipping\config.txt` gespeichert.
+Set everything here in the **UEVR menu**. Open it with **Insert** (or
+**L3+R3**). The menu saves the values in
+`%APPDATA%\UnrealVRMod\VoyageSteam-Win64-Shipping\config.txt`.
 
-Das mitgelieferte Profil kommt von **ricogs400** (Flat2VR) und wurde auf Quest 3
-mit Virtual Desktop und UEVR Nightly 1113 getestet. Es ist der beste Startpunkt,
-den es fuer dieses Spiel gibt.
+The included profile comes from **ricogs400** (Flat2VR). It was tested on Quest 3
+with Virtual Desktop and UEVR Nightly 1113. It is the best starting point for
+this game.
 
-## SteamVR oder OpenXR
+## SteamVR or OpenXR
 
-Das Setup liest die aktive OpenXR-Runtime aus der Registry und findet SteamVR
-ueber die Steam-Bibliotheken. Bei **Automatisch** gilt:
+The setup reads the active OpenXR runtime from the registry and finds SteamVR
+through the Steam libraries. With **Automatic**:
 
-* OpenXR-Runtime vorhanden -> OpenXR. Ist es SteamVR, startet das Setup SteamVR.
-* Keine OpenXR-Runtime, aber SteamVR da -> SteamVR per OpenVR.
-* Nichts gefunden -> Fehlermeldung mit Link.
+* OpenXR runtime found -> OpenXR. If it is SteamVR, the setup starts SteamVR.
+* No OpenXR runtime, but SteamVR is there -> SteamVR over OpenVR.
+* Nothing found -> an error message with a link.
 
-Feste Wahl im Setup-Fenster oder mit `--runtime=openvr`, `--runtime=openxr`,
-`--runtime=auto`. Wenn SteamVR nicht startet: SteamVR einmal von Hand oeffnen,
-dann erneut versuchen.
+Pick a fixed runtime in the setup window or with `--runtime=openvr`,
+`--runtime=openxr`, `--runtime=auto`. If SteamVR does not start: open SteamVR
+by hand once, then try again.
 
-## Erster Start: die drei wichtigsten Hebel
+## First start: the three most important settings
 
-1. **Grafik im Spiel auf Mittel.** Ricogs400 spielte mit mittleren
-   Einstellungen, Sichtfeld 90, DLSS aus und TSR auf 100 Prozent. Das ist
-   scharf, aber teuer. Wenn es ruckelt: DLSS auf Performance.
-2. **Frame Generation aus.** DLSS/FSR Frame Generation bricht in VR.
-3. **Render-Methode.** Standard ist `Native Stereo`. Bei Grafikfehlern im Menue
-   unter `VR` auf `Synchronized Sequential` stellen.
+1. **Game graphics on medium.** ricogs400 played with medium settings, field of
+   view 90, DLSS off and TSR at 100 percent. That is sharp but expensive. If it
+   stutters: DLSS on Performance.
+2. **Frame Generation off.** DLSS/FSR Frame Generation breaks in VR.
+3. **Render method.** Default is `Native Stereo`. On graphics errors in the
+   menu, set `VR` -> `Synchronized Sequential`.
 
-## Bild und Komfort
+## Picture and comfort
 
-| Problem | Einstellung |
+| Problem | Setting |
 | --- | --- |
-| Welt zu klein oder zu gross | `VR` -> `World Scale` (0.8 bis 1.2) |
-| Nahbereich abgeschnitten | `VR` -> `Custom ZNear` an, Wert 0.03 bis 0.10 |
-| Drehen mit Stick zu schnell | `VR` -> `Snap Turn` an, Winkel 30 bis 45 |
-| HUD zu weit weg | `UI` -> `Distance` (10 ist Standard im Profil) und `Size` |
-| HUD folgt dem Kopf | `UI` -> `Follow View` aus |
-| Bild doppelt oder unscharf | `VR` -> `Rendering Method` wechseln |
+| World too small or too big | `VR` -> `World Scale` (0.8 to 1.2) |
+| Close range cut off | `VR` -> `Custom ZNear` on, value 0.03 to 0.10 |
+| Stick turning too fast | `VR` -> `Snap Turn` on, angle 30 to 45 |
+| HUD too far away | `UI` -> `Distance` (10 is the profile default) and `Size` |
+| HUD follows the head | `UI` -> `Follow View` off |
+| Picture double or blurry | Switch `VR` -> `Rendering Method` |
 
-## Objekte an die Hand haengen (UObjectHook)
+## Attach objects to your hand (UObjectHook)
 
-Das Profil hat UObjectHook ab Start an. So haengst du Werkzeug oder HUD an
-einen Controller:
+The profile has UObjectHook on at start. Attach a tool or the HUD to a
+controller:
 
-1. Werkzeug in die Hand nehmen, dann **Insert** -> **UObjectHook**.
-2. In der Objektliste die `SkeletalMeshComponent` des Werkzeugs suchen.
-3. `Attach` auf den Controller legen und mit den Reglern ausrichten.
-4. Das HUD haengt ricogs400 an die rechte Hand. Dann kannst du mit der Hand
-   zielen und Gegenstaende bewegen.
+1. Pick up the tool, then press **Insert** -> **UObjectHook**.
+2. Find the tool's `SkeletalMeshComponent` in the object list.
+3. Put `Attach` on the controller and align it with the sliders.
+4. ricogs400 attaches the HUD to the right hand. Then you can aim with the hand
+   and move objects.
 
-Die Objektnamen koennen sich mit Spiel-Updates aendern. Dann neu suchen.
+Object names can change with game updates. Search again then.
 
-## Kamera wackelt im Boot
+## Camera shakes in the boat
 
-Wenn die Kamera Spiel-Animationen mitmacht: `UObjectHook` -> Kamera-Komponente
-des Spielers -> `Attach Camera`. Danach folgt die Kamera nur dem Kopf.
+If the camera follows game animations: `UObjectHook` -> player camera component
+-> `Attach Camera`. After that the camera follows only your head.
 
-## Mehr Leistung (optional)
+## More performance (optional)
 
-Im UEVR-Menue unter `Console/CVars` eintragen und testen:
+Enter these in the UEVR menu under `Console/CVars` and test:
 
 ```
 r.AmbientOcclusionLevels 1
@@ -70,30 +70,29 @@ r.LightCulling.Quality 0
 r.MotionBlurQuality 0
 ```
 
-Das senkt die Last, aendert aber das Aussehen. Das Profil setzt diese Werte
-absichtlich nicht, damit das Bild gut aussieht.
+This lowers the load but changes the look. The profile leaves these values
+alone on purpose, so the picture looks good.
 
-## Fehler tabelle
+## Error table
 
-| Symptom | Ursache und Loesung |
+| Symptom | Cause and fix |
 | --- | --- |
-| Bild bleibt flach | Falscher Runtime. Brille zuerst starten. Im Setup `SteamVR (OpenVR)` oder `OpenXR` fest waehlen. HDR im Spiel aus. |
-| SteamVR startet nicht | SteamVR einmal von Hand starten. Pruefe den Pfad im Setup-Status. |
-| Absturz beim Inject | UEVR-Build passt nicht. Das Setup laedt den 5.8-Build. Dann `VR` -> `Extreme Compatibility Mode` an. |
-| Schwarzes Bild, Ton laeuft | `VR` -> `Rendering Method` auf `Synchronized Sequential`. |
-| Nur 60 FPS | Motion Smoothing/ASW im Runtime-Treiber aus. |
-| Menue geht nicht auf | Fokus liegt beim Spiel. `Alt+Tab` zum Spiel, dann `Insert`. |
-| Nach Update kaputt | `TLCVR-Setup.exe` erneut starten und `Installieren` druecken. |
-| Spiel startet nicht | Spiel einmal ueber Steam starten. Pruefe den Pfad im Setup. |
-| SmartScreen blockt | *Weitere Informationen* -> *Trotzdem ausfuehren*. Die EXE ist nicht signiert. |
-| Antivirus loescht DLL | UEVR-Ordner in den Ausnahmen eintragen. `%LOCALAPPDATA%\TLCVR\UEVR`. |
+| Picture stays flat | Wrong runtime. Start the headset first. Pick `SteamVR (OpenVR)` or `OpenXR` in the setup. Turn HDR off in the game. |
+| SteamVR does not start | Start SteamVR by hand once. Check the path in the setup status. |
+| Crash on inject | UEVR build does not match. The setup loads the 5.8 build. Then turn on `VR` -> `Extreme Compatibility Mode`. |
+| Black picture, sound runs | `VR` -> `Rendering Method` to `Synchronized Sequential`. |
+| Only 60 FPS | Turn off Motion Smoothing/ASW in the runtime driver. |
+| Menu does not open | Focus is on the game. `Alt+Tab` to the game, then `Insert`. |
+| Broken after update | Run `TLCVR-Setup.exe` again and click `Install`. |
+| Game does not start | Start the game once from Steam or Epic. Check the path in the setup. |
+| SmartScreen blocks | *More info* -> *Run anyway*. The EXE is not signed. |
+| Antivirus deletes DLL | Add the UEVR folder to the exceptions. `%LOCALAPPDATA%\TLCVR\UEVR`. |
 
-## Zuruecksetzen
+## Reset
 
-`Entfernen` in der Setup-EXE loescht Profil und Verknuepfung und stellt die
-letzte `config.txt.bak-*` wieder her. UEVR bleibt liegen. Hart zuruecksetzen:
-Ordner `%APPDATA%\UnrealVRMod\VoyageSteam-Win64-Shipping` loeschen und neu
-installieren.
+`Remove` in the setup EXE deletes the profile and the shortcut, and restores the
+last `config.txt.bak-*`. UEVR stays. Hard reset: delete the folder
+`%APPDATA%\UnrealVRMod\VoyageSteam-Win64-Shipping` and install again.
 
 ## Logs
 

@@ -6,7 +6,7 @@
 
 Made by [Vxlancity](https://github.com/Vxlancity). Fan project, not connected to Channel37.
 
-[![Release](https://img.shields.io/badge/release-1.1.0-2ea44f?logo=github)](https://github.com/Vxlancity/the-last-caretaker-vr/releases/latest)
+[![Release](https://img.shields.io/badge/release-1.2.0-2ea44f?logo=github)](https://github.com/Vxlancity/the-last-caretaker-vr/releases/latest)
 [![Engine](https://img.shields.io/badge/engine-Unreal%20Engine%205.8-1f6feb)](https://github.com/joeyhodge/UEVR)
 [![Runtime](https://img.shields.io/badge/runtime-OpenXR%20%2F%20SteamVR-8957e5)](#-vr-mode)
 [![Status](https://img.shields.io/badge/status-beta-orange)](#-limits)
@@ -19,11 +19,11 @@ Made by [Vxlancity](https://github.com/Vxlancity). Fan project, not connected to
 > This is not an official VR version. It is a profile and launcher for [UEVR](https://github.com/praydog/UEVR), the free Unreal VR injector. The game has no VR mode from the developers.
 
 > [!NOTE]
-> Status: beta. The installer is tested. The VR picture is not tested by this project. Feedback helps.
+> Status: beta. The install steps are tested. The VR picture is not tested by this project. Feedback helps.
 
 ## 📥 Download
 
-**[⬇️ Download TLCVR-Setup.exe](https://github.com/Vxlancity/the-last-caretaker-vr/releases/latest/download/TLCVR-Setup.exe)** (release 1.1.0)
+**[⬇️ Download TLCVR-Setup.exe](https://github.com/Vxlancity/the-last-caretaker-vr/releases/latest/download/TLCVR-Setup.exe)** (release 1.2.0)
 
 All releases: [Releases](https://github.com/Vxlancity/the-last-caretaker-vr/releases).
 
@@ -42,9 +42,9 @@ The program needs no install. A double-click starts it.
 |:--:|---|
 | 1 | Start the headset and the OpenXR runtime. Close the game. |
 | 2 | Run `TLCVR-Setup.exe`. Windows may say *Unknown publisher*: click **More info**, then **Run anyway**. The EXE is not signed. |
-| 3 | Check the game folder. The setup finds Steam installs itself. If not, click **Suchen...** (*Browse*) and pick `...\Voyage\Voyage\Binaries\Win64`. |
-| 4 | Click **Installieren** (*Install*). |
-| 5 | Click **VR-Modus starten** (*Start VR mode*), or use the new desktop shortcut *The Last Caretaker VR*. |
+| 3 | Check the game folder. The setup finds Steam installs itself. If not, click **Browse...** and pick `...\Voyage\Voyage\Binaries\Win64`. |
+| 4 | Click **Install**. |
+| 5 | Click **Start VR mode**, or use the new desktop shortcut *The Last Caretaker VR*. |
 
 The launcher does three things: it starts the game, starts UEVR and injects automatically. You do not pick a process in the injector.
 
@@ -59,7 +59,7 @@ This is a known false positive with VR injectors. Add `%LOCALAPPDATA%\TLCVR\UEVR
 
 ## 🥽 VR mode
 
-The VR mode is the setup window with the **VR-Modus starten** button, and the desktop shortcut. The game itself has no VR menu entry. A button inside the game menu would change game files and break with every update. So the entry is before the game.
+The VR mode is the setup window with the **Start VR mode** button, and the desktop shortcut. The game itself has no VR menu entry. A button inside the game menu would change game files and break with every update. So the entry is before the game.
 
 The setup finds the VR runtime itself:
 
@@ -68,9 +68,9 @@ The setup finds the VR runtime itself:
 | OpenXR runtime | the Windows registry (SteamVR, Meta Quest Link, Virtual Desktop) |
 | SteamVR | every Steam library, also on other drives |
 
-With **Automatisch** (*Automatic*) it uses OpenXR when a runtime is there. If not, it uses SteamVR over OpenVR. It starts SteamVR when needed and waits until it is ready.
+With **Automatic** it uses OpenXR when a runtime is there. If not, it uses SteamVR over OpenVR. It starts SteamVR when needed and waits until it is ready.
 
-The **VR-Runtime** field lets you pick `SteamVR (OpenVR)` or `OpenXR` by hand. Command line: `--runtime=openvr`, `--runtime=openxr`, `--runtime=auto`.
+The **VR runtime** field lets you pick `SteamVR (OpenVR)` or `OpenXR` by hand. Command line: `--runtime=openvr`, `--runtime=openxr`, `--runtime=auto`.
 
 ## 🔧 What the fix does
 
@@ -81,7 +81,7 @@ The **VR-Runtime** field lets you pick `SteamVR (OpenVR)` or `OpenXR` by hand. C
 | **Automatic inject** | The launcher starts UEVR with `--attach` and waits for the game. No process pick, no timing error. |
 | **Profile for this game** | Base is the tested profile from **ricogs400** (Flat2VR Discord, Quest 3, Virtual Desktop, UEVR Nightly 1113). Changes: UObjectHook on at start, Insert as menu key. |
 | **Comfort** | Motion blur, depth of field and HDR output off. UI distance set. Near clip is ready and can be switched on in the menu. |
-| **Clean removal** | An old `config.txt` is saved as a backup. **Entfernen** (*Remove*) puts it back. |
+| **Clean removal** | An old `config.txt` is saved as a backup. **Remove** puts it back. |
 | **No .NET 6 install** | The UEVR injector is built for .NET 6. The launcher starts it with `DOTNET_ROLL_FORWARD=LatestMajor`. It runs on .NET 8, 9 or 10 without an extra install. |
 
 ## 🕹 Controls

@@ -243,7 +243,7 @@ namespace TLCVR
 
         public static string OpenXrRuntimeName(string path)
         {
-            if (string.IsNullOrEmpty(path)) { return "keine"; }
+            if (string.IsNullOrEmpty(path)) { return "none"; }
             string lower = path.ToLowerInvariant();
             if (lower.Contains("steamxr") || lower.Contains("steamvr")) { return "SteamVR"; }
             if (lower.Contains("oculus") || lower.Contains("meta")) { return "Meta Quest Link"; }
@@ -339,7 +339,7 @@ namespace TLCVR
             {
                 if (steamVr == null)
                 {
-                    throw new Exception("SteamVR ist nicht installiert. Installiere SteamVR oder waehle im Setup OpenXR.");
+                    throw new Exception("SteamVR is not installed. Install SteamVR or select OpenXR in the setup.");
                 }
                 plan.RuntimeFile = "openvr_api.dll";
                 plan.Name = "SteamVR (OpenVR)";
@@ -350,7 +350,7 @@ namespace TLCVR
             {
                 if (openXr == null)
                 {
-                    throw new Exception("Keine OpenXR-Runtime gefunden. Installiere SteamVR, Meta Quest Link oder Virtual Desktop.");
+                    throw new Exception("No OpenXR runtime found. Install SteamVR, Meta Quest Link or Virtual Desktop.");
                 }
                 plan.RuntimeFile = "openxr_loader.dll";
                 plan.Name = "OpenXR (" + openXrName + ")";
@@ -373,7 +373,7 @@ namespace TLCVR
                 return plan;
             }
 
-            throw new Exception("Keine VR-Runtime gefunden. Installiere SteamVR oder Meta Quest Link. Dann im Setup die Runtime waehlen.");
+            throw new Exception("No VR runtime found. Install SteamVR or Meta Quest Link, then select the runtime in the setup.");
         }
 
         private static bool WaitForAnyProcess(string[] names, int timeoutMs)
@@ -399,7 +399,7 @@ namespace TLCVR
             if (Process.GetProcessesByName("vrmonitor").Length > 0 ||
                 Process.GetProcessesByName("vrserver").Length > 0)
             {
-                Log("SteamVR laeuft bereits.");
+                Log("SteamVR is already running.");
                 return;
             }
 
@@ -407,20 +407,20 @@ namespace TLCVR
             if (dir != null)
             {
                 string startup = Path.Combine(dir, @"bin\win64\vrstartup.exe");
-                Log("Starte SteamVR: " + startup);
+                Log("Starting SteamVR: " + startup);
                 StartProcess(startup, "", dir, false);
             }
             else
             {
-                Log("Starte SteamVR ueber Steam...");
+                Log("Starting SteamVR through Steam...");
                 StartProcess("steam://run/250820", "", null, false);
             }
 
             if (!WaitForAnyProcess(new string[] { "vrmonitor", "vrserver" }, 120000))
             {
-                throw new Exception("SteamVR wurde nicht gestartet. Oeffne SteamVR einmal von Hand und pruefe die Installation.");
+                throw new Exception("SteamVR did not start. Open SteamVR by hand once and check the install.");
             }
-            Log("SteamVR ist bereit.");
+            Log("SteamVR is ready.");
         }
 
         // ---------- embedded profile ----------
@@ -444,7 +444,7 @@ namespace TLCVR
                     }
                 }
             }
-            throw new Exception("Profil-Datei fehlt im Programm: " + name);
+            throw new Exception("Profile file missing from the program: " + name);
         }
 
         // True when the installed config is a TLCVR config with only the runtime line changed.
@@ -494,13 +494,13 @@ namespace TLCVR
                 {
                     string backup = configPath + ".bak-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
                     File.Copy(configPath, backup, true);
-                    Log("Alte config.txt gesichert: " + Path.GetFileName(backup));
+                    Log("Backed up old config.txt: " + Path.GetFileName(backup));
                 }
             }
 
             File.WriteAllBytes(configPath, config);
             File.WriteAllBytes(Path.Combine(dir, "user_script.txt"), script);
-            Log("Profil installiert: " + dir);
+            Log("Profile installed: " + dir);
         }
 
         // ---------- UEVR ----------
@@ -561,7 +561,7 @@ namespace TLCVR
 
         private void DownloadFile(string url, string target)
         {
-            Log("Lade UEVR (ca. 11 MB): " + url);
+            Log("Downloading UEVR (about 11 MB): " + url);
             Exception last = null;
             for (int attempt = 1; attempt <= 2; attempt++)
             {
@@ -585,7 +585,7 @@ namespace TLCVR
                     DeleteQuietly(target);
                     if (attempt == 1)
                     {
-                        Log("Download fehlgeschlagen, neuer Versuch...");
+                        Log("Download failed, retrying...");
                         Thread.Sleep(1000);
                     }
                 }
@@ -602,12 +602,12 @@ namespace TLCVR
             }
             catch (Exception ex)
             {
-                Log("Fester UEVR-Download fehlgeschlagen: " + ex.Message);
+                Log("Pinned UEVR download failed: " + ex.Message);
                 DeleteQuietly(zip);
                 string latest = ResolveLatestUevrUrl();
                 if (latest == null) { throw; }
                 DownloadFile(latest, zip);
-                Log("Neuer UEVR-Build geladen. Pruefsumme wird nicht geprueft.");
+                Log("Loaded a newer UEVR build. The checksum is not verified.");
                 return;
             }
 
@@ -617,9 +617,9 @@ namespace TLCVR
                 !hash.Equals(UevrPinnedSha256, StringComparison.OrdinalIgnoreCase))
             {
                 DeleteQuietly(zip);
-                throw new Exception("UEVR-Download ist beschaedigt (Pruefsumme falsch). Bitte Internetverbindung pruefen.");
+                throw new Exception("UEVR download is damaged (checksum mismatch). Check your internet connection.");
             }
-            Log("UEVR geprueft: SHA-256 ok, " + size + " Bytes.");
+            Log("UEVR verified: SHA-256 ok, " + size + " bytes.");
         }
 
         public bool IsUevrInstalled()
@@ -633,7 +633,7 @@ namespace TLCVR
         {
             if (IsUevrInstalled())
             {
-                Log("UEVR gefunden: " + _uevrDir);
+                Log("UEVR found: " + _uevrDir);
                 return;
             }
 
@@ -658,13 +658,13 @@ namespace TLCVR
                 target = Path.Combine(LocalDir, "UEVR-" + DateTime.Now.ToString("HHmmss"));
             }
             Directory.CreateDirectory(target);
-            Log("Entpacke UEVR...");
+            Log("Extracting UEVR...");
             ZipFile.ExtractToDirectory(zip, target);
 
             string found = FindFile(target, "UEVRInjector.exe");
-            if (found == null) { throw new Exception("UEVRInjector.exe fehlt im UEVR-Archiv."); }
+            if (found == null) { throw new Exception("UEVRInjector.exe is missing from the UEVR archive."); }
             _uevrDir = Path.GetDirectoryName(found);
-            Log("UEVR bereit: " + _uevrDir);
+            Log("UEVR ready: " + _uevrDir);
         }
 
         private static string FindFile(string root, string name)
@@ -729,13 +729,13 @@ namespace TLCVR
                 linkType.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, link,
                     new object[] { Path.GetDirectoryName(self) });
                 linkType.InvokeMember("Description", BindingFlags.SetProperty, null, link,
-                    new object[] { "The Last Caretaker in VR starten" });
+                    new object[] { "Start The Last Caretaker in VR" });
                 linkType.InvokeMember("Save", BindingFlags.InvokeMethod, null, link, null);
-                Log("Desktop-Verknuepfung: " + ShortcutFile);
+                Log("Desktop shortcut: " + ShortcutFile);
             }
             catch (Exception ex)
             {
-                Log("Verknuepfung nicht erstellt: " + ex.Message);
+                Log("Shortcut not created: " + ex.Message);
             }
         }
 
@@ -746,7 +746,7 @@ namespace TLCVR
             LoadSettings();
             if (_requestedGameDir != null && _gameDir == null)
             {
-                throw new Exception("Der gewaehlte Ordner ist kein Spielordner. Erwartet wird ...\\Voyage\\Voyage\\Binaries\\Win64 mit Voyage-Win64-Shipping.exe.");
+                throw new Exception("The selected folder is not a game folder. Expected ...\\Voyage\\Voyage\\Binaries\\Win64 with Voyage-Win64-Shipping.exe.");
             }
             if (_gameDir == null || FindExeNames(_gameDir).Count == 0)
             {
@@ -754,11 +754,11 @@ namespace TLCVR
             }
             if (_gameDir == null || FindExeNames(_gameDir).Count == 0)
             {
-                throw new Exception("Spiel nicht gefunden. Bitte den Ordner ...\\Voyage\\Voyage\\Binaries\\Win64 waehlen.");
+                throw new Exception("Game not found. Select the folder ...\\Voyage\\Voyage\\Binaries\\Win64.");
             }
             if (!RuntimeUsable())
             {
-                Log("WARNUNG: Kein .NET Desktop Runtime ab Version 6. UEVR braucht es: https://dotnet.microsoft.com/download/dotnet/6.0");
+                Log("WARNING: No .NET Desktop Runtime 6 or newer. UEVR needs it: https://dotnet.microsoft.com/download/dotnet/10.0");
             }
 
             List<string> names = FindExeNames(_gameDir);
@@ -767,21 +767,21 @@ namespace TLCVR
             string planError;
             if (TryPlanRuntime(out plan, out planError))
             {
-                Log("VR-Runtime: " + plan.Name);
+                Log("VR runtime: " + plan.Name);
             }
             else
             {
                 plan = new RuntimePlan();
                 plan.RuntimeFile = "openxr_loader.dll";
-                Log("WARNUNG: " + planError);
+                Log("WARNING: " + planError);
             }
-            Log("Spiel: " + Path.Combine(_gameDir, _exeName + ".exe"));
-            Log("Profil fuer " + _exeName + " installieren...");
+            Log("Game: " + Path.Combine(_gameDir, _exeName + ".exe"));
+            Log("Installing profile for " + _exeName + "...");
             InstallProfile(_exeName, plan.RuntimeFile);
             EnsureUevr();
             CreateShortcut();
             SaveSettings();
-            Log("Installation fertig.");
+            Log("Install complete.");
             return true;
         }
 
@@ -800,11 +800,11 @@ namespace TLCVR
             LoadSettings();
             if (!IsInstalled())
             {
-                Log("Installation fehlt oder ist unvollstaendig. Installiere...");
+                Log("Install is missing or incomplete. Installing...");
                 Install();
             }
 
-            if (!IsInstalled()) { throw new Exception("Installation ist unvollstaendig."); }
+            if (!IsInstalled()) { throw new Exception("Install is incomplete."); }
 
             string injector = Path.Combine(_uevrDir, "UEVRInjector.exe");
             string gameExe = Path.Combine(_gameDir, _exeName + ".exe");
@@ -812,19 +812,19 @@ namespace TLCVR
             string runtime = DotNetDesktopVersion();
             if (!RuntimeUsable())
             {
-                throw new Exception("Kein .NET Desktop Runtime ab Version 6 gefunden. Bitte .NET 6 oder neuer installieren.");
+                throw new Exception("No .NET Desktop Runtime 6 or newer found. Install the .NET Desktop Runtime 10.");
             }
-            Log(".NET Runtime: " + runtime + " (UEVR laeuft per Roll-Forward)");
+            Log(".NET runtime: " + runtime + " (UEVR runs with roll-forward)");
 
             RuntimePlan plan = PlanRuntime();
-            Log("VR-Runtime: " + plan.Name);
+            Log("VR runtime: " + plan.Name);
 
-            Log("Spiel: " + gameExe);
+            Log("Game: " + gameExe);
             Log("UEVR: " + injector + " --attach=" + _exeName + ".exe");
 
             if (Process.GetProcessesByName(_exeName).Length > 0)
             {
-                throw new Exception("Das Spiel laeuft bereits. Bitte schliessen und erneut starten.");
+                throw new Exception("The game is already running. Close it and start again.");
             }
 
             if (dryRun) { return true; }
@@ -836,19 +836,19 @@ namespace TLCVR
             string steamExe = SteamExePath();
             if (steamInstall && steamExe != null)
             {
-                Log("Starte ueber Steam...");
+                Log("Starting through Steam...");
                 StartProcess("steam://rungameid/1783560", "", null, false);
             }
             else
             {
-                Log("Starte Spiel direkt...");
+                Log("Starting the game directly...");
                 StartProcess(gameExe, "", _gameDir, false);
             }
 
-            Log("Warte auf das Spiel...");
+            Log("Waiting for the game...");
             if (!WaitForProcess(_exeName, 180000))
             {
-                throw new Exception("Das Spiel wurde nicht gestartet (180 s gewartet). Starte es einmal ueber Steam und pruefe den Pfad.");
+                throw new Exception("The game did not start (waited 180 s). Start it once from Steam or Epic and check the path.");
             }
             Thread.Sleep(1500);
 
@@ -856,9 +856,9 @@ namespace TLCVR
             Thread.Sleep(2500);
             if (injectorProcess != null && injectorProcess.HasExited)
             {
-                throw new Exception("UEVR wurde sofort beendet. Starte das Setup als Administrator oder pruefe die .NET-Runtime.");
+                throw new Exception("UEVR closed at once. Run the setup as administrator or check the .NET runtime.");
             }
-            Log("UEVR laeuft. Insert oeffnet das Menue. Viel Spass.");
+            Log("UEVR is running. Insert opens the menu. Have fun.");
             return true;
         }
 
@@ -916,9 +916,9 @@ namespace TLCVR
             LoadSettings();
             try
             {
-                if (File.Exists(ShortcutFile)) { File.Delete(ShortcutFile); Log("Verknuepfung geloescht."); }
+                if (File.Exists(ShortcutFile)) { File.Delete(ShortcutFile); Log("Shortcut deleted."); }
             }
-            catch (Exception ex) { Log("Verknuepfung: " + ex.Message); }
+            catch (Exception ex) { Log("Shortcut: " + ex.Message); }
 
             if (_exeName != null)
             {
@@ -928,9 +928,9 @@ namespace TLCVR
                     string path = Path.Combine(dir, name);
                     try
                     {
-                        if (File.Exists(path)) { File.Delete(path); Log("Geloescht: " + path); }
+                        if (File.Exists(path)) { File.Delete(path); Log("Deleted: " + path); }
                     }
-                    catch (Exception ex) { Log("Loeschen fehlgeschlagen: " + ex.Message); }
+                    catch (Exception ex) { Log("Delete failed: " + ex.Message); }
                 }
 
                 try
@@ -945,13 +945,13 @@ namespace TLCVR
                     if (newestBackup != null)
                     {
                         File.Copy(newestBackup, Path.Combine(dir, "config.txt"), true);
-                        Log("Alte config.txt wiederhergestellt.");
+                        Log("Restored old config.txt.");
                     }
                 }
                 catch { }
             }
 
-            Log("UEVR bleibt installiert: " + _uevrDir);
+            Log("UEVR stays installed: " + _uevrDir);
             return true;
         }
 
@@ -969,7 +969,7 @@ namespace TLCVR
             }
             catch (Exception ex)
             {
-                Log("FEHLER: " + ex.Message);
+                Log("ERROR: " + ex.Message);
                 return 1;
             }
         }
@@ -986,7 +986,7 @@ namespace TLCVR
             }
             catch (Exception ex)
             {
-                Log("FEHLER: " + ex.Message);
+                Log("ERROR: " + ex.Message);
                 return 1;
             }
         }
@@ -1001,7 +1001,7 @@ namespace TLCVR
             }
             catch (Exception ex)
             {
-                Log("FEHLER: " + ex.Message);
+                Log("ERROR: " + ex.Message);
                 return 1;
             }
         }
@@ -1014,19 +1014,19 @@ namespace TLCVR
             StringBuilder report = new StringBuilder();
             report.AppendLine("The Last Caretaker VR - Status");
             report.AppendLine("Computer: " + Environment.MachineName);
-            report.AppendLine("Zeit: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+            report.AppendLine("Time: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
             report.AppendLine();
 
             string game = _gameDir;
             List<string> names = game != null ? FindExeNames(game) : new List<string>();
             bool gameOk = names.Count > 0;
-            report.AppendLine("Spielordner: " + (game == null ? "nicht gefunden" : game));
-            report.AppendLine("Spiel gefunden: " + (gameOk ? "ja" : "nein"));
+            report.AppendLine("Game folder: " + (game == null ? "not found" : game));
+            report.AppendLine("Game found: " + (gameOk ? "yes" : "no"));
             if (gameOk)
             {
-                report.AppendLine("Programm: " + names[0] + ".exe");
-                report.AppendLine("Profil installiert: " +
-                    (IsProfileInstalled(names[0]) ? "ja" : "nein") + " -> " + ProfileDir(names[0]));
+                report.AppendLine("Program: " + names[0] + ".exe");
+                report.AppendLine("Profile installed: " +
+                    (IsProfileInstalled(names[0]) ? "yes" : "no") + " -> " + ProfileDir(names[0]));
             }
 
             string uevr = _uevrDir;
@@ -1035,24 +1035,24 @@ namespace TLCVR
                 File.Exists(Path.Combine(uevr, "UEVRBackend.dll"));
             string openXr = ReadOpenXrRuntimePath();
             string steamVr = FindSteamVrDir();
-            report.AppendLine("OpenXR-Runtime: " + OpenXrRuntimeName(openXr) +
+            report.AppendLine("OpenXR runtime: " + OpenXrRuntimeName(openXr) +
                 (openXr == null ? "" : " -> " + openXr));
-            report.AppendLine("SteamVR: " + (steamVr == null ? "nicht gefunden" : steamVr));
+            report.AppendLine("SteamVR: " + (steamVr == null ? "not found" : steamVr));
             try
             {
                 RuntimePlan plan = PlanRuntime();
-                report.AppendLine("Gewaehlte Runtime: " + plan.Name + " (" + plan.RuntimeFile + ")");
+                report.AppendLine("Selected runtime: " + plan.Name + " (" + plan.RuntimeFile + ")");
             }
             catch (Exception ex)
             {
-                report.AppendLine("Gewaehlte Runtime: FEHLER - " + ex.Message);
+                report.AppendLine("Selected runtime: ERROR - " + ex.Message);
             }
 
-            report.AppendLine("UEVR-Ordner: " + (uevr == null ? "nicht gefunden" : uevr));
-            report.AppendLine("UEVR bereit: " + (uevrOk ? "ja" : "nein"));
-            report.AppendLine(".NET Desktop: " + (DotNetDesktopVersion() ?? "keine") +
-                (RuntimeUsable() ? " (nutzbar)" : " (zu alt)"));
-            report.AppendLine("Verknuepfung: " + (File.Exists(ShortcutFile) ? ShortcutFile : "fehlt"));
+            report.AppendLine("UEVR folder: " + (uevr == null ? "not found" : uevr));
+            report.AppendLine("UEVR ready: " + (uevrOk ? "yes" : "no"));
+            report.AppendLine(".NET Desktop: " + (DotNetDesktopVersion() ?? "none") +
+                (RuntimeUsable() ? " (usable)" : " (too old)"));
+            report.AppendLine("Shortcut: " + (File.Exists(ShortcutFile) ? ShortcutFile : "missing"));
 
             bool runtimeOk = false;
             try { PlanRuntime(); runtimeOk = true; }
@@ -1060,7 +1060,7 @@ namespace TLCVR
 
             bool ok = gameOk && uevrOk && IsProfileInstalled(names[0]) && RuntimeUsable() && runtimeOk;
             report.AppendLine();
-            report.AppendLine("Ergebnis: " + (ok ? "BEREIT" : "UNVOLLSTAENDIG"));
+            report.AppendLine("Result: " + (ok ? "READY" : "INCOMPLETE"));
 
             string target = reportPath;
             if (string.IsNullOrEmpty(target))
@@ -1079,18 +1079,18 @@ namespace TLCVR
             if (_gameDir == null) { _gameDir = AutoDetect(); }
 
             int exeCount = _gameDir == null ? 0 : FindExeNames(_gameDir).Count;
-            string profile = (_exeName == null) ? "unbekannt"
-                : (IsProfileInstalled(_exeName) ? "installiert" : "fehlt");
-            string uevr = IsUevrInstalled() ? "bereit" : "fehlt (wird geladen)";
-            string dotnet = RuntimeUsable() ? "bereit" : "fehlt";
+            string profile = (_exeName == null) ? "unknown"
+                : (IsProfileInstalled(_exeName) ? "installed" : "missing");
+            string uevr = IsUevrInstalled() ? "ready" : "missing (will download)";
+            string dotnet = RuntimeUsable() ? "ready" : "missing";
             string runtime;
             try { runtime = PlanRuntime().Name; }
-            catch { runtime = "keine"; }
-            return "Spiel: " + (exeCount > 0 ? "gefunden" : "nicht gefunden") +
-                   "   |   Profil: " + profile +
+            catch { runtime = "none"; }
+            return "Game: " + (exeCount > 0 ? "found" : "not found") +
+                   "   |   Profile: " + profile +
                    "   |   UEVR: " + uevr +
                    "   |   .NET: " + dotnet +
-                   "\r\nVR-Runtime: " + runtime;
+                   "\r\nVR runtime: " + runtime;
         }
     }
 }

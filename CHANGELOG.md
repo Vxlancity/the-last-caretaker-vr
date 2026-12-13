@@ -1,22 +1,29 @@
 # Changelog
 
+## 1.2.0 (2026-12-13)
+
+* **English installer.** The setup window is now fully in English.
+* **Modern design.** Dark theme, rounded cards, a clear status line, a custom
+  runtime menu and a larger activity log.
+* **Correct first start.** The window shows the saved game folder as soon as it
+  opens.
+
 ## 1.1.0 (2026-12-11)
 
-* **SteamVR-Erkennung.** Das Setup liest die aktive OpenXR-Runtime aus der
-  Registry und findet SteamVR in jeder Steam-Bibliothek, auch auf anderen
-  Laufwerken.
-* **Runtime-Auswahl:** Automatisch, SteamVR (OpenVR) oder OpenXR. Auch per
+* **SteamVR detection.** The setup reads the active OpenXR runtime from the
+  registry and finds SteamVR in every Steam library, also on other drives.
+* **Runtime choice:** Automatic, SteamVR (OpenVR) or OpenXR. Also with
   `--runtime=openvr|openxr|auto`.
-* **SteamVR-Start:** Bei Bedarf startet das Setup SteamVR und wartet, bis es
-  bereit ist.
-* **VR-Modus-Knopf** im Setup-Fenster. Die Desktop-Verknuepfung startet direkt
-  den VR-Modus.
-* **Keine falschen Sicherungen mehr:** Eigene `config.txt` wird erkannt und
-  nicht als Backup abgelegt.
-* **Pruefung:** `--check` meldet `UNVOLLSTAENDIG`, wenn keine VR-Runtime da ist.
-* **Klare Fehler:** SteamVR gewaehlt, aber nicht installiert, meldet das sofort.
+* **SteamVR start:** The setup starts SteamVR when needed and waits until it is
+  ready.
+* **VR mode button** in the setup window. The desktop shortcut starts the VR
+  mode directly.
+* **No false backups:** The setup recognizes its own `config.txt` and does not
+  save it as a backup.
+* **Check:** `--check` reports `INCOMPLETE` when no VR runtime is there.
+* **Clear errors:** SteamVR selected but not installed reports at once.
 
 ## 1.0.0 (2026-12-11)
 
-* Erste Version: EXE-Installer, UE-5.8-UEVR-Build mit SHA-256-Pruefung,
-  Auto-Inject per `--attach`, Profil von ricogs400, `DOTNET_ROLL_FORWARD`.
+* First version: EXE installer, UE-5.8 UEVR build with SHA-256 check,
+  auto-inject with `--attach`, profile from ricogs400, `DOTNET_ROLL_FORWARD`.
